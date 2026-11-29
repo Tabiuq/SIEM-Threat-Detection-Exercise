@@ -29,9 +29,12 @@ jobs:
           if [ -z "$sim" ]; then
             echo "::error::No simulation HTML found in the repository"; exit 1
           fi
-          echo "Publishing: $sim"
+          echo "Publishing: $sim as the site index"
+          # Publish every tracked file so README links to /<file> keep working,
+          # plus the simulation as index.html so the site root opens it.
           mkdir -p _site
-          cp "$sim" _site/index.html
+          git ls-files -z | grep -zv '^\.github/' | xargs -0 cp --parents -t _site
+          [ -f _site/index.html ] || cp "$sim" _site/index.html
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

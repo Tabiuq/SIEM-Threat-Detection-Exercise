@@ -1,0 +1,316 @@
+<form version="1.1" theme="dark">
+  <label>Threat Detection Overview</label>
+  <description>Brute force, lateral movement and privilege escalation across Windows, Linux and firewall logs (index=siem_lab).</description>
+
+  <fieldset submitButton="false" autoRun="true">
+    <input type="time" token="tp" searchWhenChanged="true">
+      <label>Time range</label>
+      <default>
+        <earliest>0</earliest>
+        <latest>now</latest>
+      </default>
+    </input>
+    <input type="text" token="bf_threshold" searchWhenChanged="true">
+      <label>Brute-force threshold (failures / 10 min)</label>
+      <default>20</default>
+    </input>
+    <input type="text" token="lm_threshold" searchWhenChanged="true">
+      <label>Lateral-movement threshold (hosts)</label>
+      <default>3</default>
+    </input>
+    <input type="dropdown" token="user" searchWhenChanged="true">
+      <label>Account to investigate</label>
+      <fieldForLabel>account</fieldForLabel>
+      <fieldForValue>account</fieldForValue>
+      <search>
+        <query><![CDATA[`siem_index` sourcetype=siem:wineventlog | eval account=coalesce(TargetUserName, SubjectUserName) | where NOT like(account, "%@%") AND account!="SYSTEM" | stats count by account | sort account]]></query>
+        <earliest>$tp.earliest$</earliest>
+        <latest>$tp.latest$</latest>
+      </search>
+      <default>a.patel</default>
+    </input>
+  </fieldset>
+
+  <!-- ===================== KPIs ===================== -->
+  <row>
+    <panel>
+      <single>
+        <title>Failed logons (Windows + SSH)</title>
+        <search>
+          <query><![CDATA[`siem_index` ((sourcetype=siem:wineventlog EventCode=4625) OR (sourcetype=siem:linux:secure ssh_action=Failed)) | stats count]]></query>
+          <earliest>$tp.earliest$</earliest>
+          <latest>$tp.latest$</latest>
+        </search>
+        <option name="colorMode">none</option>
+        <option name="drilldown">none</option>
+      </single>
+    </panel>
+    <panel>
+      <single>
+        <title>Brute-force sources</title>
+        <search>
+          <query><![CDATA[`siem_index` sourcetype=siem:wineventlog EventCode=4625 | bin _time span=10m | stats count by _time IpAddress | where count>=$bf_threshold$ | stats dc(IpAddress) AS sources
+| appendcols [ search `siem_index` sourcetype=siem:linux:secure ssh_action=Failed | stats count dc(user) AS u by src_ip | where count>=30 OR u>=10 | stats dc(src_ip) AS ssh ]
+| eval sources=coalesce(sources,0)+coalesce(ssh,0) | fields sources]]></query>
+          <earliest>$tp.earliest$</earliest>
+          <latest>$tp.latest$</latest>
+        </search>
+        <option name="colorMode">block</option>
+        <option name="rangeColors">["0x53a051","0xf1813f","0xdc4e41"]</option>
+        <option name="rangeValues">[0,1]</option>
+        <option name="useColors">1</option>
+        <option name="drilldown">none</option>
+      </single>
+    </panel>
+    <panel>
+      <single>
+        <title>Most hosts reached by one account</title>
+        <search>
+          <query><![CDATA[`siem_index` sourcetype=siem:wineventlog EventCode=4624 LogonType=3 | stats dc(ComputerName) AS hosts by TargetUserName IpAddress | stats max(hosts) AS hosts]]></query>
+          <earliest>$tp.earliest$</earliest>
+          <latest>$tp.latest$</latest>
+        </search>
+        <option name="colorMode">block</option>
+        <option name="rangeColors">["0x53a051","0xf1813f","0xdc4e41"]</option>
+        <option name="rangeValues">[2,4]</option>
+        <option name="useColors">1</option>
+        <option name="drilldown">none</option>
+      </single>
+    </panel>
+    <panel>
+      <single>
+        <title>Privileged group changes</title>
+        <search>
+          <query><![CDATA[`siem_index` sourcetype=siem:wineventlog EventCode IN (4728, 4732, 4756) TargetGroupName IN ("Administrators", "Domain Admins", "Enterprise Admins", "Schema Admins", "Backup Operators") | stats count]]></query>
+          <earliest>$tp.earliest$</earliest>
+          <latest>$tp.latest$</latest>
+        </search>
+        <option name="colorMode">block</option>
+        <option name="rangeColors">["0x53a051","0xdc4e41"]</option>
+        <option name="rangeValues">[0]</option>
+        <option name="useColors">1</option>
+        <option name="drilldown">none</option>
+      </single>
+    </panel>
+  </row>
+
+  <!-- ===================== BRUTE FORCE ===================== -->
+  <row>
+    <panel>
+      <title>Brute force: failed Windows logons by source (10-minute buckets)</title>
+      <chart>
+        <search>
+          <query><![CDATA[`siem_index` sourcetype=siem:wineventlog EventCode=4625 | eval source=if(`internal_ip(IpAddress)`, "internal (typos)", IpAddress) | timechart span=10m count by source]]></query>
+          <earliest>$tp.earliest$</earliest>
+          <latest>$tp.latest$</latest>
+        </search>
+        <option name="charting.chart">column</option>
+        <option name="charting.chart.stackMode">stacked</option>
+        <option name="charting.axisTitleX.visibility">collapsed</option>
+        <option name="charting.axisTitleY.text">Failed logons</option>
+        <option name="charting.legend.placement">bottom</option>
+      </chart>
+    </panel>
+    <panel>
+      <title>Brute force followed by a successful logon (BF-02)</title>
+      <table>
+        <search>
+          <query><![CDATA[`siem_index` sourcetype=siem:wineventlog (EventCode=4624 OR EventCode=4625) IpAddress=* IpAddress!="-"
+| where NOT `internal_ip(IpAddress)`
+| stats count(eval(EventCode=4625)) AS failures count(eval(EventCode=4624)) AS successes values(eval(if(EventCode=4624, TargetUserName, null()))) AS compromised_account min(_time) AS first_seen max(_time) AS last_seen by IpAddress ComputerName
+| where failures>=10 AND successes>0
+| convert ctime(first_seen) ctime(last_seen)
+| rename IpAddress AS source, ComputerName AS target]]></query>
+          <earliest>$tp.earliest$</earliest>
+          <latest>$tp.latest$</latest>
+        </search>
+        <option name="drilldown">cell</option>
+        <format type="color" field="compromised_account">
+          <colorPalette type="list">[#DC4E41]</colorPalette>
+        </format>
+        <drilldown>
+          <set token="user">$row.compromised_account$</set>
+        </drilldown>
+      </table>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Windows brute-force windows above threshold (BF-01)</title>
+      <table>
+        <search>
+          <query><![CDATA[`siem_index` sourcetype=siem:wineventlog EventCode=4625 | bin _time span=10m
+| stats count AS failures dc(TargetUserName) AS accounts_tried values(TargetUserName) AS accounts by _time IpAddress ComputerName
+| where failures>=$bf_threshold$ | sort - failures]]></query>
+          <earliest>$tp.earliest$</earliest>
+          <latest>$tp.latest$</latest>
+        </search>
+        <option name="count">8</option>
+      </table>
+    </panel>
+    <panel>
+      <title>SSH attacks on WEB-01: spray vs brute force (BF-03 / BF-04)</title>
+      <table>
+        <search>
+          <query><![CDATA[`siem_index` sourcetype=siem:linux:secure ssh_action=Failed
+| stats count AS attempts dc(user) AS distinct_users values(user) AS usernames by src_ip
+| eval pattern=case(distinct_users>=10, "Password spray", attempts>=30 AND distinct_users<=3, "Brute force", true(), "Background noise")
+| where pattern!="Background noise" | sort - attempts | fields src_ip pattern attempts distinct_users usernames]]></query>
+          <earliest>$tp.earliest$</earliest>
+          <latest>$tp.latest$</latest>
+        </search>
+        <format type="color" field="pattern">
+          <colorPalette type="map">{"Password spray":#F1813F,"Brute force":#DC4E41}</colorPalette>
+        </format>
+      </table>
+    </panel>
+  </row>
+
+  <!-- ===================== LATERAL MOVEMENT ===================== -->
+  <row>
+    <panel>
+      <title>Lateral movement: one account, one source, many hosts (LM-01)</title>
+      <table>
+        <search>
+          <query><![CDATA[`siem_index` sourcetype=siem:wineventlog EventCode=4624 LogonType=3
+| stats dc(ComputerName) AS host_count values(ComputerName) AS destinations values(AuthenticationPackageName) AS auth min(_time) AS first_seen by TargetUserName IpAddress
+| where host_count>=$lm_threshold$ | sort - host_count | convert ctime(first_seen)
+| rename TargetUserName AS account, IpAddress AS source]]></query>
+          <earliest>$tp.earliest$</earliest>
+          <latest>$tp.latest$</latest>
+        </search>
+        <option name="drilldown">cell</option>
+        <drilldown>
+          <set token="user">$row.account$</set>
+        </drilldown>
+      </table>
+    </panel>
+    <panel>
+      <title>Internal connections to admin ports (SMB 445, RPC 135, WinRM 5985, RDP 3389)</title>
+      <chart>
+        <search>
+          <query><![CDATA[`siem_index` sourcetype=siem:network dest_port IN (445, 135, 5985, 3389)
+| where `internal_ip(src_ip)` AND `internal_ip(dest_ip)`
+| eventstats dc(dest_ip) AS fan_out by src_ip
+| eval source=if(fan_out>=5, src_ip." (fan-out ".fan_out.")", "normal hosts")
+| timechart span=15m dc(dest_ip) AS distinct_targets by source]]></query>
+          <earliest>$tp.earliest$</earliest>
+          <latest>$tp.latest$</latest>
+        </search>
+        <option name="charting.chart">line</option>
+        <option name="charting.axisTitleX.visibility">collapsed</option>
+        <option name="charting.axisTitleY.text">Distinct internal targets</option>
+        <option name="charting.legend.placement">bottom</option>
+      </chart>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>PsExec service installs (LM-03)</title>
+      <table>
+        <search>
+          <query><![CDATA[`siem_index` sourcetype=siem:wineventlog EventCode=7045 (ServiceName="PSEXESVC*" OR ImagePath="*PSEXESVC*") | table _time ComputerName ServiceName ImagePath SubjectUserName]]></query>
+          <earliest>$tp.earliest$</earliest>
+          <latest>$tp.latest$</latest>
+        </search>
+      </table>
+    </panel>
+    <panel>
+      <title>Internal admin-port fan-out by source (LM-02)</title>
+      <table>
+        <search>
+          <query><![CDATA[`siem_index` sourcetype=siem:network dest_port IN (445, 135, 5985, 3389)
+| where `internal_ip(src_ip)` AND `internal_ip(dest_ip)`
+| stats dc(dest_ip) AS targets values(dest_port) AS ports count(eval(action!="allowed")) AS refused by src_ip
+| where targets>=5 | sort - targets]]></query>
+          <earliest>$tp.earliest$</earliest>
+          <latest>$tp.latest$</latest>
+        </search>
+      </table>
+    </panel>
+  </row>
+
+  <!-- ===================== PRIVILEGE ESCALATION ===================== -->
+  <row>
+    <panel>
+      <title>Privileged group membership changes (PE-01)</title>
+      <table>
+        <search>
+          <query><![CDATA[`siem_index` sourcetype=siem:wineventlog EventCode IN (4728, 4732, 4756) TargetGroupName IN ("Administrators", "Domain Admins", "Enterprise Admins", "Schema Admins", "Backup Operators")
+| table _time ComputerName SubjectUserName MemberName TargetGroupName
+| rename SubjectUserName AS changed_by]]></query>
+          <earliest>$tp.earliest$</earliest>
+          <latest>$tp.latest$</latest>
+        </search>
+        <format type="color" field="TargetGroupName">
+          <colorPalette type="list">[#DC4E41]</colorPalette>
+        </format>
+      </table>
+    </panel>
+    <panel>
+      <title>Special privileges for accounts not on the admin list (PE-02)</title>
+      <table>
+        <search>
+          <query><![CDATA[`siem_index` sourcetype=siem:wineventlog EventCode=4672
+| lookup privileged_accounts account AS SubjectUserName OUTPUT role | where isnull(role)
+| stats count min(_time) AS first_seen by SubjectUserName ComputerName | convert ctime(first_seen)]]></query>
+          <earliest>$tp.earliest$</earliest>
+          <latest>$tp.latest$</latest>
+        </search>
+      </table>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Discovery and credential-access commands (PE-04 / PE-05)</title>
+      <table>
+        <search>
+          <query><![CDATA[`siem_index` sourcetype=siem:wineventlog EventCode=4688
+| regex CommandLine="(?i)whoami|net(\.exe)?\s+(group|localgroup|view|user)|nltest|quser|dsquery|comsvcs\.dll|lsass|sekurlsa|procdump|PrintSpoofer"
+| lookup privileged_accounts account AS SubjectUserName OUTPUT role
+| eval category=if(match(CommandLine, "(?i)comsvcs|lsass|sekurlsa|procdump"), "Credential dumping", if(match(CommandLine, "(?i)PrintSpoofer"), "Privilege escalation tool", "Discovery"))
+| eval expected=if(isnull(role), "no", "yes (".role.")")
+| table _time ComputerName SubjectUserName expected category CommandLine | sort _time]]></query>
+          <earliest>$tp.earliest$</earliest>
+          <latest>$tp.latest$</latest>
+        </search>
+        <format type="color" field="category">
+          <colorPalette type="map">{"Credential dumping":#DC4E41,"Privilege escalation tool":#DC4E41,"Discovery":#F1813F}</colorPalette>
+        </format>
+        <format type="color" field="expected">
+          <colorPalette type="map">{"no":#DC4E41}</colorPalette>
+        </format>
+      </table>
+    </panel>
+  </row>
+
+  <!-- ===================== INVESTIGATION ===================== -->
+  <row>
+    <panel>
+      <title>Account activity timeline: $user$</title>
+      <table>
+        <search>
+          <query><![CDATA[`siem_index` sourcetype=siem:wineventlog (TargetUserName="$user$" OR SubjectUserName="$user$" OR MemberName="*$user$*") EventCode!=4769
+| eval activity=case(EventCode=4625,"Failed logon", EventCode=4624,"Logon (type ".LogonType.")", EventCode=4672,"Special privileges", EventCode=4688,"Process: ".CommandLine, EventCode=4720,"Created account ".TargetUserName, EventCode IN (4728,4732,4756),"Added ".MemberName." to ".TargetGroupName, EventCode=7045,"Service installed: ".ServiceName, true(),"Event ".EventCode)
+| stats count min(_time) AS first max(_time) AS last values(IpAddress) AS source by ComputerName activity
+| sort first | convert ctime(first) ctime(last)]]></query>
+          <earliest>$tp.earliest$</earliest>
+          <latest>$tp.latest$</latest>
+        </search>
+        <option name="count">20</option>
+      </table>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Large outbound transfers (EX-01, bonus)</title>
+      <table>
+        <search>
+          <query><![CDATA[`siem_index` sourcetype=siem:network bytes_out>100000000 | where `internal_ip(src_ip)` AND NOT `internal_ip(dest_ip)` | eval MB_out=round(bytes_out/1024/1024,1) | table _time src_ip dest_ip dest_port app MB_out]]></query>
+          <earliest>$tp.earliest$</earliest>
+          <latest>$tp.latest$</latest>
+        </search>
+      </table>
+    </panel>
+  </row>
+</form>

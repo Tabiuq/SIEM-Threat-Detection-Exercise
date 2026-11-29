@@ -1,0 +1,4 @@
+account,role,notes
+SYSTEM,builtin,Local system
+it.admin,domain_admin,IT administrator - expected to hold special privileges
+svc_backup,service,Nightly backup service account

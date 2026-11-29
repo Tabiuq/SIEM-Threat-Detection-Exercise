@@ -1,0 +1,257 @@
+2026-11-20T00:05:59Z web-01 sshd[23820]: Accepted publickey for deploy from 10.10.20.15 port 59722 ssh2: ED25519 SHA256:k3yF1ng3rpr1nt
+2026-11-20T00:29:17Z web-01 sshd[23821]: Failed password for invalid user test from 198.51.100.180 port 37074 ssh2
+2026-11-20T00:45:53Z web-01 sshd[23822]: Failed password for root from 192.0.2.31 port 35958 ssh2
+2026-11-20T01:00:05Z web-01 sshd[23941]: Failed password for root from 198.51.100.23 port 46115 ssh2
+2026-11-20T01:00:44Z web-01 sshd[23942]: Failed password for root from 198.51.100.23 port 64377 ssh2
+2026-11-20T01:01:32Z web-01 sshd[23943]: Failed password for root from 198.51.100.23 port 43954 ssh2
+2026-11-20T01:02:11Z web-01 sshd[23944]: Failed password for root from 198.51.100.23 port 43175 ssh2
+2026-11-20T01:02:46Z web-01 sshd[23945]: Failed password for invalid user admin from 198.51.100.23 port 53719 ssh2
+2026-11-20T01:03:27Z web-01 sshd[23946]: Failed password for invalid user admin from 198.51.100.23 port 40391 ssh2
+2026-11-20T01:04:14Z web-01 sshd[23947]: Failed password for invalid user admin from 198.51.100.23 port 60618 ssh2
+2026-11-20T01:04:47Z web-01 sshd[23948]: Failed password for invalid user admin from 198.51.100.23 port 47680 ssh2
+2026-11-20T01:05:19Z web-01 sshd[23949]: Failed password for invalid user ubuntu from 198.51.100.23 port 59389 ssh2
+2026-11-20T01:06:06Z web-01 sshd[23950]: Failed password for invalid user ubuntu from 198.51.100.23 port 33030 ssh2
+2026-11-20T01:06:45Z web-01 sshd[23951]: Failed password for invalid user ubuntu from 198.51.100.23 port 46037 ssh2
+2026-11-20T01:07:16Z web-01 sshd[23952]: Failed password for invalid user ubuntu from 198.51.100.23 port 33935 ssh2
+2026-11-20T01:07:56Z web-01 sshd[23953]: Failed password for deploy from 198.51.100.23 port 34937 ssh2
+2026-11-20T01:08:37Z web-01 sshd[23954]: Failed password for deploy from 198.51.100.23 port 43885 ssh2
+2026-11-20T01:09:14Z web-01 sshd[23955]: Failed password for deploy from 198.51.100.23 port 61671 ssh2
+2026-11-20T01:10:11Z web-01 sshd[23956]: Failed password for deploy from 198.51.100.23 port 44683 ssh2
+2026-11-20T01:10:47Z web-01 sshd[23957]: Failed password for invalid user oracle from 198.51.100.23 port 44791 ssh2
+2026-11-20T01:11:20Z web-01 sshd[23958]: Failed password for invalid user oracle from 198.51.100.23 port 36432 ssh2
+2026-11-20T01:12:10Z web-01 sshd[23959]: Failed password for invalid user oracle from 198.51.100.23 port 50269 ssh2
+2026-11-20T01:12:45Z web-01 sshd[23960]: Failed password for invalid user oracle from 198.51.100.23 port 48266 ssh2
+2026-11-20T01:13:28Z web-01 sshd[23961]: Failed password for invalid user postgres from 198.51.100.23 port 54786 ssh2
+2026-11-20T01:14:04Z web-01 sshd[23962]: Failed password for invalid user postgres from 198.51.100.23 port 34666 ssh2
+2026-11-20T01:14:33Z web-01 sshd[23963]: Failed password for invalid user postgres from 198.51.100.23 port 54487 ssh2
+2026-11-20T01:15:22Z web-01 sshd[23964]: Failed password for invalid user postgres from 198.51.100.23 port 47756 ssh2
+2026-11-20T01:15:50Z web-01 sshd[23965]: Failed password for invalid user git from 198.51.100.23 port 36952 ssh2
+2026-11-20T01:16:47Z web-01 sshd[23966]: Failed password for invalid user git from 198.51.100.23 port 51304 ssh2
+2026-11-20T01:17:26Z web-01 sshd[23967]: Failed password for invalid user git from 198.51.100.23 port 35381 ssh2
+2026-11-20T01:17:50Z web-01 sshd[23968]: Failed password for invalid user git from 198.51.100.23 port 47545 ssh2
+2026-11-20T01:18:42Z web-01 sshd[23969]: Failed password for invalid user jenkins from 198.51.100.23 port 40837 ssh2
+2026-11-20T01:19:12Z web-01 sshd[23970]: Failed password for invalid user jenkins from 198.51.100.23 port 38493 ssh2
+2026-11-20T01:19:53Z web-01 sshd[23971]: Failed password for invalid user jenkins from 198.51.100.23 port 57337 ssh2
+2026-11-20T01:20:36Z web-01 sshd[23972]: Failed password for invalid user jenkins from 198.51.100.23 port 51553 ssh2
+2026-11-20T01:20:57Z web-01 sshd[23824]: Failed password for root from 192.0.2.31 port 63556 ssh2
+2026-11-20T01:21:21Z web-01 sshd[23973]: Failed password for invalid user test from 198.51.100.23 port 58904 ssh2
+2026-11-20T01:21:51Z web-01 sshd[23974]: Failed password for invalid user test from 198.51.100.23 port 46961 ssh2
+2026-11-20T01:22:44Z web-01 sshd[23975]: Failed password for invalid user test from 198.51.100.23 port 40338 ssh2
+2026-11-20T01:23:06Z web-01 sshd[23976]: Failed password for invalid user test from 198.51.100.23 port 63899 ssh2
+2026-11-20T01:23:59Z web-01 sshd[23977]: Failed password for invalid user user from 198.51.100.23 port 33637 ssh2
+2026-11-20T01:24:27Z web-01 sshd[23978]: Failed password for invalid user user from 198.51.100.23 port 44463 ssh2
+2026-11-20T01:24:28Z web-01 sshd[23825]: Failed password for invalid user admin from 192.0.2.31 port 50932 ssh2
+2026-11-20T01:25:20Z web-01 sshd[23979]: Failed password for invalid user user from 198.51.100.23 port 58680 ssh2
+2026-11-20T01:25:50Z web-01 sshd[23980]: Failed password for invalid user user from 198.51.100.23 port 58785 ssh2
+2026-11-20T01:26:27Z web-01 sshd[23981]: Failed password for invalid user ec2-user from 198.51.100.23 port 33947 ssh2
+2026-11-20T01:27:17Z web-01 sshd[23982]: Failed password for invalid user ec2-user from 198.51.100.23 port 36497 ssh2
+2026-11-20T01:27:59Z web-01 sshd[23983]: Failed password for invalid user ec2-user from 198.51.100.23 port 44065 ssh2
+2026-11-20T01:28:41Z web-01 sshd[23984]: Failed password for invalid user ec2-user from 198.51.100.23 port 54065 ssh2
+2026-11-20T01:29:17Z web-01 sshd[23985]: Failed password for backup from 198.51.100.23 port 38564 ssh2
+2026-11-20T01:29:42Z web-01 sshd[23986]: Failed password for backup from 198.51.100.23 port 53222 ssh2
+2026-11-20T01:30:32Z web-01 sshd[23987]: Failed password for backup from 198.51.100.23 port 59714 ssh2
+2026-11-20T01:31:13Z web-01 sshd[23988]: Failed password for backup from 198.51.100.23 port 50513 ssh2
+2026-11-20T01:31:47Z web-01 sshd[23989]: Failed password for invalid user ftp from 198.51.100.23 port 46173 ssh2
+2026-11-20T01:32:31Z web-01 sshd[23990]: Failed password for invalid user ftp from 198.51.100.23 port 57887 ssh2
+2026-11-20T01:33:00Z web-01 sshd[23991]: Failed password for invalid user ftp from 198.51.100.23 port 48956 ssh2
+2026-11-20T01:33:52Z web-01 sshd[23992]: Failed password for invalid user ftp from 198.51.100.23 port 34073 ssh2
+2026-11-20T01:34:35Z web-01 sshd[23993]: Failed password for www-data from 198.51.100.23 port 56213 ssh2
+2026-11-20T01:35:16Z web-01 sshd[23994]: Failed password for www-data from 198.51.100.23 port 62968 ssh2
+2026-11-20T01:35:55Z web-01 sshd[23995]: Failed password for www-data from 198.51.100.23 port 57469 ssh2
+2026-11-20T01:36:21Z web-01 sshd[23996]: Failed password for www-data from 198.51.100.23 port 37371 ssh2
+2026-11-20T01:37:06Z web-01 sshd[23997]: Failed password for invalid user support from 198.51.100.23 port 62069 ssh2
+2026-11-20T01:37:43Z web-01 sshd[23998]: Failed password for invalid user support from 198.51.100.23 port 58384 ssh2
+2026-11-20T01:38:29Z web-01 sshd[23999]: Failed password for invalid user support from 198.51.100.23 port 63477 ssh2
+2026-11-20T01:39:12Z web-01 sshd[24000]: Failed password for invalid user support from 198.51.100.23 port 31878 ssh2
+2026-11-20T01:39:55Z web-01 sshd[23827]: Failed password for invalid user ubuntu from 198.51.100.77 port 62285 ssh2
+2026-11-20T01:45:04Z web-01 sshd[24001]: Failed password for root from 192.0.2.200 port 63363 ssh2
+2026-11-20T01:45:12Z web-01 sshd[24002]: Failed password for root from 192.0.2.200 port 46983 ssh2
+2026-11-20T01:45:16Z web-01 sshd[24003]: Failed password for root from 192.0.2.200 port 36958 ssh2
+2026-11-20T01:45:26Z web-01 sshd[24004]: Failed password for root from 192.0.2.200 port 42154 ssh2
+2026-11-20T01:45:34Z web-01 sshd[24005]: Failed password for root from 192.0.2.200 port 54976 ssh2
+2026-11-20T01:45:40Z web-01 sshd[24006]: Failed password for root from 192.0.2.200 port 61308 ssh2
+2026-11-20T01:45:49Z web-01 sshd[24007]: Failed password for root from 192.0.2.200 port 48662 ssh2
+2026-11-20T01:45:56Z web-01 sshd[24008]: Failed password for root from 192.0.2.200 port 43391 ssh2
+2026-11-20T01:46:05Z web-01 sshd[24009]: Failed password for root from 192.0.2.200 port 62448 ssh2
+2026-11-20T01:46:16Z web-01 sshd[24010]: Failed password for root from 192.0.2.200 port 58300 ssh2
+2026-11-20T01:46:19Z web-01 sshd[24011]: Failed password for root from 192.0.2.200 port 31360 ssh2
+2026-11-20T01:46:31Z web-01 sshd[24012]: Failed password for root from 192.0.2.200 port 31438 ssh2
+2026-11-20T01:46:38Z web-01 sshd[24013]: Failed password for root from 192.0.2.200 port 53029 ssh2
+2026-11-20T01:46:47Z web-01 sshd[24014]: Failed password for root from 192.0.2.200 port 53226 ssh2
+2026-11-20T01:46:52Z web-01 sshd[24015]: Failed password for root from 192.0.2.200 port 61478 ssh2
+2026-11-20T01:46:59Z web-01 sshd[24016]: Failed password for root from 192.0.2.200 port 34649 ssh2
+2026-11-20T01:47:07Z web-01 sshd[24017]: Failed password for root from 192.0.2.200 port 30752 ssh2
+2026-11-20T01:47:17Z web-01 sshd[24018]: Failed password for root from 192.0.2.200 port 34751 ssh2
+2026-11-20T01:47:23Z web-01 sshd[24019]: Failed password for root from 192.0.2.200 port 32736 ssh2
+2026-11-20T01:47:36Z web-01 sshd[24020]: Failed password for root from 192.0.2.200 port 35034 ssh2
+2026-11-20T01:47:41Z web-01 sshd[24021]: Failed password for root from 192.0.2.200 port 42902 ssh2
+2026-11-20T01:47:50Z web-01 sshd[24022]: Failed password for root from 192.0.2.200 port 63437 ssh2
+2026-11-20T01:47:57Z web-01 sshd[24023]: Failed password for root from 192.0.2.200 port 30537 ssh2
+2026-11-20T01:48:07Z web-01 sshd[24024]: Failed password for root from 192.0.2.200 port 64381 ssh2
+2026-11-20T01:48:13Z web-01 sshd[24025]: Failed password for root from 192.0.2.200 port 36218 ssh2
+2026-11-20T01:48:20Z web-01 sshd[24026]: Failed password for root from 192.0.2.200 port 45883 ssh2
+2026-11-20T01:48:27Z web-01 sshd[24027]: Failed password for root from 192.0.2.200 port 59895 ssh2
+2026-11-20T01:48:38Z web-01 sshd[24028]: Failed password for root from 192.0.2.200 port 61492 ssh2
+2026-11-20T01:48:45Z web-01 sshd[24029]: Failed password for root from 192.0.2.200 port 33451 ssh2
+2026-11-20T01:48:53Z web-01 sshd[24030]: Failed password for root from 192.0.2.200 port 33610 ssh2
+2026-11-20T01:48:58Z web-01 sshd[24031]: Failed password for root from 192.0.2.200 port 48410 ssh2
+2026-11-20T01:49:05Z web-01 sshd[24032]: Failed password for root from 192.0.2.200 port 60772 ssh2
+2026-11-20T01:49:17Z web-01 sshd[24033]: Failed password for root from 192.0.2.200 port 58618 ssh2
+2026-11-20T01:49:22Z web-01 sshd[24034]: Failed password for root from 192.0.2.200 port 43241 ssh2
+2026-11-20T01:49:29Z web-01 sshd[24035]: Failed password for root from 192.0.2.200 port 45217 ssh2
+2026-11-20T01:49:42Z web-01 sshd[24036]: Failed password for root from 192.0.2.200 port 30216 ssh2
+2026-11-20T01:49:50Z web-01 sshd[24037]: Failed password for root from 192.0.2.200 port 32626 ssh2
+2026-11-20T01:49:54Z web-01 sshd[24038]: Failed password for root from 192.0.2.200 port 54088 ssh2
+2026-11-20T01:50:04Z web-01 sshd[24039]: Failed password for root from 192.0.2.200 port 38177 ssh2
+2026-11-20T01:50:11Z web-01 sshd[24040]: Failed password for root from 192.0.2.200 port 34481 ssh2
+2026-11-20T01:50:22Z web-01 sshd[24041]: Failed password for root from 192.0.2.200 port 58605 ssh2
+2026-11-20T01:50:25Z web-01 sshd[24042]: Failed password for root from 192.0.2.200 port 55784 ssh2
+2026-11-20T01:50:34Z web-01 sshd[24043]: Failed password for root from 192.0.2.200 port 63817 ssh2
+2026-11-20T01:50:44Z web-01 sshd[24044]: Failed password for root from 192.0.2.200 port 31343 ssh2
+2026-11-20T01:50:53Z web-01 sshd[24045]: Failed password for root from 192.0.2.200 port 59848 ssh2
+2026-11-20T01:51:01Z web-01 sshd[24046]: Failed password for root from 192.0.2.200 port 33008 ssh2
+2026-11-20T01:51:09Z web-01 sshd[24047]: Failed password for root from 192.0.2.200 port 60403 ssh2
+2026-11-20T01:51:16Z web-01 sshd[24048]: Failed password for root from 192.0.2.200 port 63192 ssh2
+2026-11-20T01:51:21Z web-01 sshd[24049]: Failed password for root from 192.0.2.200 port 64031 ssh2
+2026-11-20T01:51:31Z web-01 sshd[24050]: Failed password for root from 192.0.2.200 port 54497 ssh2
+2026-11-20T01:51:39Z web-01 sshd[24051]: Failed password for root from 192.0.2.200 port 30639 ssh2
+2026-11-20T01:51:45Z web-01 sshd[24052]: Failed password for root from 192.0.2.200 port 33062 ssh2
+2026-11-20T01:51:52Z web-01 sshd[24053]: Failed password for root from 192.0.2.200 port 40800 ssh2
+2026-11-20T01:52:05Z web-01 sshd[24054]: Failed password for root from 192.0.2.200 port 61995 ssh2
+2026-11-20T01:52:08Z web-01 sshd[24055]: Failed password for root from 192.0.2.200 port 60107 ssh2
+2026-11-20T01:52:15Z web-01 sshd[24056]: Failed password for root from 192.0.2.200 port 30392 ssh2
+2026-11-20T01:52:26Z web-01 sshd[24057]: Failed password for root from 192.0.2.200 port 43035 ssh2
+2026-11-20T01:52:35Z web-01 sshd[24058]: Failed password for root from 192.0.2.200 port 58202 ssh2
+2026-11-20T01:52:40Z web-01 sshd[24059]: Failed password for root from 192.0.2.200 port 56696 ssh2
+2026-11-20T01:52:51Z web-01 sshd[24060]: Failed password for root from 192.0.2.200 port 54927 ssh2
+2026-11-20T01:53:00Z web-01 sshd[24061]: Failed password for root from 192.0.2.200 port 38225 ssh2
+2026-11-20T01:53:05Z web-01 sshd[24062]: Failed password for root from 192.0.2.200 port 61497 ssh2
+2026-11-20T01:53:13Z web-01 sshd[24063]: Failed password for root from 192.0.2.200 port 60595 ssh2
+2026-11-20T01:53:20Z web-01 sshd[24064]: Failed password for root from 192.0.2.200 port 52642 ssh2
+2026-11-20T01:53:32Z web-01 sshd[24065]: Failed password for root from 192.0.2.200 port 44885 ssh2
+2026-11-20T01:53:36Z web-01 sshd[24066]: Failed password for root from 192.0.2.200 port 48542 ssh2
+2026-11-20T01:53:41Z web-01 sshd[23823]: Accepted publickey for deploy from 10.10.20.15 port 59559 ssh2: ED25519 SHA256:k3yF1ng3rpr1nt
+2026-11-20T01:53:46Z web-01 sshd[24067]: Failed password for root from 192.0.2.200 port 53162 ssh2
+2026-11-20T01:53:52Z web-01 sshd[24068]: Failed password for root from 192.0.2.200 port 40589 ssh2
+2026-11-20T01:54:02Z web-01 sshd[24069]: Failed password for root from 192.0.2.200 port 30929 ssh2
+2026-11-20T01:54:08Z web-01 sshd[24070]: Failed password for root from 192.0.2.200 port 62412 ssh2
+2026-11-20T01:54:18Z web-01 sshd[24071]: Failed password for root from 192.0.2.200 port 31958 ssh2
+2026-11-20T01:54:25Z web-01 sshd[24072]: Failed password for root from 192.0.2.200 port 48202 ssh2
+2026-11-20T01:54:35Z web-01 sshd[24073]: Failed password for root from 192.0.2.200 port 37203 ssh2
+2026-11-20T01:54:41Z web-01 sshd[24074]: Failed password for root from 192.0.2.200 port 57442 ssh2
+2026-11-20T01:54:51Z web-01 sshd[24075]: Failed password for root from 192.0.2.200 port 64729 ssh2
+2026-11-20T01:55:37Z web-01 sshd[23826]: Failed password for invalid user ubuntu from 192.0.2.31 port 47054 ssh2
+2026-11-20T01:58:12Z web-01 sshd[24076]: Disconnecting authenticating user root 192.0.2.200 port 52211: Too many authentication failures [preauth]
+2026-11-20T02:01:47Z web-01 sshd[23829]: Failed password for root from 192.0.2.31 port 38549 ssh2
+2026-11-20T02:13:20Z web-01 sshd[23830]: Failed password for invalid user ubuntu from 192.0.2.31 port 38123 ssh2
+2026-11-20T02:39:50Z web-01 sshd[23833]: Failed password for invalid user admin from 203.0.113.140 port 56736 ssh2
+2026-11-20T02:40:35Z web-01 sshd[23828]: Accepted publickey for deploy from 10.10.20.15 port 43978 ssh2: ED25519 SHA256:k3yF1ng3rpr1nt
+2026-11-20T02:45:15Z web-01 sshd[23832]: Failed password for invalid user admin from 203.0.113.140 port 53055 ssh2
+2026-11-20T02:57:18Z web-01 sshd[23834]: Failed password for invalid user admin from 203.0.113.140 port 61153 ssh2
+2026-11-20T02:59:28Z web-01 sshd[23831]: Failed password for invalid user test from 192.0.2.31 port 30180 ssh2
+2026-11-20T03:06:55Z web-01 sshd[23840]: Failed password for invalid user admin from 192.0.2.31 port 61943 ssh2
+2026-11-20T03:09:59Z web-01 sshd[23835]: Accepted publickey for deploy from 10.10.20.15 port 55526 ssh2: ED25519 SHA256:k3yF1ng3rpr1nt
+2026-11-20T03:10:42Z web-01 sshd[23839]: Failed password for invalid user admin from 192.0.2.31 port 46651 ssh2
+2026-11-20T03:17:30Z web-01 sshd[23838]: Failed password for invalid user test from 203.0.113.140 port 51365 ssh2
+2026-11-20T03:19:49Z web-01 sshd[23841]: Failed password for invalid user ubuntu from 192.0.2.31 port 62547 ssh2
+2026-11-20T03:21:57Z web-01 sshd[23836]: Failed password for invalid user test from 203.0.113.140 port 46707 ssh2
+2026-11-20T03:26:17Z web-01 sshd[23837]: Failed password for invalid user admin from 203.0.113.140 port 48060 ssh2
+2026-11-20T04:13:25Z web-01 sshd[23842]: Failed password for invalid user admin from 198.51.100.77 port 57302 ssh2
+2026-11-20T04:13:48Z web-01 sshd[23846]: Failed password for invalid user test from 198.51.100.180 port 57892 ssh2
+2026-11-20T04:24:43Z web-01 sshd[23843]: Failed password for root from 198.51.100.77 port 50245 ssh2
+2026-11-20T04:35:05Z web-01 sshd[23844]: Failed password for root from 198.51.100.77 port 33319 ssh2
+2026-11-20T04:42:09Z web-01 sshd[23845]: Failed password for root from 198.51.100.180 port 60223 ssh2
+2026-11-20T04:59:21Z web-01 sshd[23847]: Failed password for invalid user admin from 198.51.100.180 port 32372 ssh2
+2026-11-20T05:20:17Z web-01 sshd[23851]: Failed password for invalid user ubuntu from 203.0.113.140 port 38512 ssh2
+2026-11-20T05:21:27Z web-01 sshd[23849]: Failed password for invalid user admin from 198.51.100.77 port 30326 ssh2
+2026-11-20T05:27:36Z web-01 sshd[23848]: Accepted publickey for deploy from 10.10.20.15 port 46889 ssh2: ED25519 SHA256:k3yF1ng3rpr1nt
+2026-11-20T05:38:33Z web-01 sshd[23850]: Failed password for invalid user test from 203.0.113.140 port 54599 ssh2
+2026-11-20T06:04:47Z web-01 sshd[23857]: Failed password for invalid user ubuntu from 198.51.100.180 port 55727 ssh2
+2026-11-20T06:19:15Z web-01 sshd[23852]: Accepted publickey for deploy from 10.10.20.15 port 40006 ssh2: ED25519 SHA256:k3yF1ng3rpr1nt
+2026-11-20T06:20:15Z web-01 sshd[23856]: Failed password for invalid user admin from 198.51.100.180 port 36253 ssh2
+2026-11-20T06:29:58Z web-01 sshd[23853]: Failed password for root from 192.0.2.31 port 64021 ssh2
+2026-11-20T06:50:51Z web-01 sshd[23855]: Failed password for invalid user ubuntu from 198.51.100.180 port 45929 ssh2
+2026-11-20T06:55:58Z web-01 sshd[23854]: Failed password for root from 192.0.2.31 port 45475 ssh2
+2026-11-20T07:19:27Z web-01 sshd[23861]: Failed password for invalid user admin from 198.51.100.77 port 59247 ssh2
+2026-11-20T07:36:46Z web-01 sshd[23859]: Failed password for invalid user test from 192.0.2.31 port 44790 ssh2
+2026-11-20T07:39:18Z web-01 sshd[23860]: Failed password for invalid user test from 192.0.2.31 port 31930 ssh2
+2026-11-20T07:40:37Z web-01 sshd[23858]: Accepted publickey for deploy from 10.10.20.15 port 56778 ssh2: ED25519 SHA256:k3yF1ng3rpr1nt
+2026-11-20T08:08:33Z web-01 sshd[23862]: Failed password for root from 198.51.100.180 port 52590 ssh2
+2026-11-20T08:43:50Z web-01 sshd[23863]: Failed password for invalid user admin from 192.0.2.31 port 59069 ssh2
+2026-11-20T09:21:48Z web-01 sshd[23865]: Failed password for root from 198.51.100.180 port 50916 ssh2
+2026-11-20T09:53:23Z web-01 sshd[23864]: Failed password for invalid user admin from 203.0.113.140 port 35293 ssh2
+2026-11-20T10:18:37Z web-01 sshd[23866]: Failed password for invalid user admin from 198.51.100.77 port 57406 ssh2
+2026-11-20T10:21:16Z web-01 sshd[23867]: Failed password for invalid user ubuntu from 198.51.100.77 port 38408 ssh2
+2026-11-20T10:43:30Z web-01 sshd[23869]: Failed password for invalid user admin from 198.51.100.180 port 55026 ssh2
+2026-11-20T10:55:21Z web-01 sshd[23868]: Failed password for invalid user ubuntu from 198.51.100.77 port 51507 ssh2
+2026-11-20T11:00:54Z web-01 sshd[23871]: Failed password for invalid user admin from 203.0.113.140 port 54916 ssh2
+2026-11-20T11:10:25Z web-01 sshd[23870]: Accepted publickey for deploy from 10.10.20.15 port 51552 ssh2: ED25519 SHA256:k3yF1ng3rpr1nt
+2026-11-20T11:16:24Z web-01 sshd[23874]: Failed password for invalid user admin from 198.51.100.77 port 33228 ssh2
+2026-11-20T11:37:46Z web-01 sshd[23873]: Failed password for invalid user ubuntu from 198.51.100.77 port 31035 ssh2
+2026-11-20T11:43:56Z web-01 sshd[23875]: Failed password for invalid user test from 198.51.100.77 port 52709 ssh2
+2026-11-20T11:53:35Z web-01 sshd[23872]: Failed password for invalid user test from 203.0.113.140 port 46616 ssh2
+2026-11-20T12:03:15Z web-01 sshd[23879]: Failed password for root from 198.51.100.180 port 59161 ssh2
+2026-11-20T12:22:32Z web-01 sshd[23876]: Failed password for invalid user ubuntu from 198.51.100.77 port 56713 ssh2
+2026-11-20T12:28:29Z web-01 sshd[23881]: Failed password for invalid user ubuntu from 198.51.100.180 port 53912 ssh2
+2026-11-20T12:46:45Z web-01 sshd[23880]: Failed password for invalid user test from 198.51.100.180 port 48660 ssh2
+2026-11-20T12:49:57Z web-01 sshd[23877]: Failed password for invalid user test from 198.51.100.77 port 59943 ssh2
+2026-11-20T12:57:26Z web-01 sshd[23878]: Failed password for invalid user ubuntu from 198.51.100.77 port 48985 ssh2
+2026-11-20T13:00:47Z web-01 sshd[23882]: Failed password for invalid user admin from 198.51.100.77 port 58473 ssh2
+2026-11-20T13:21:04Z web-01 sshd[23883]: Failed password for invalid user test from 198.51.100.77 port 30094 ssh2
+2026-11-20T13:21:39Z web-01 sshd[23884]: Failed password for invalid user admin from 192.0.2.31 port 41908 ssh2
+2026-11-20T14:12:00Z web-01 sshd[23890]: Failed password for invalid user admin from 192.0.2.31 port 48889 ssh2
+2026-11-20T14:12:54Z web-01 sshd[23886]: Failed password for invalid user ubuntu from 198.51.100.77 port 61709 ssh2
+2026-11-20T14:18:04Z web-01 sshd[23887]: Failed password for root from 198.51.100.77 port 63533 ssh2
+2026-11-20T14:29:31Z web-01 sshd[23885]: Failed password for invalid user admin from 198.51.100.77 port 35226 ssh2
+2026-11-20T14:44:09Z web-01 sshd[23889]: Failed password for invalid user test from 192.0.2.31 port 44446 ssh2
+2026-11-20T14:47:20Z web-01 sshd[23888]: Failed password for invalid user test from 192.0.2.31 port 31316 ssh2
+2026-11-20T15:04:50Z web-01 sshd[23891]: Failed password for root from 203.0.113.140 port 64060 ssh2
+2026-11-20T15:11:58Z web-01 sshd[23892]: Failed password for invalid user test from 203.0.113.140 port 57264 ssh2
+2026-11-20T15:28:48Z web-01 sshd[23894]: Failed password for invalid user admin from 192.0.2.31 port 45699 ssh2
+2026-11-20T15:34:11Z web-01 sshd[23893]: Failed password for invalid user test from 192.0.2.31 port 47402 ssh2
+2026-11-20T16:03:39Z web-01 sshd[23899]: Failed password for invalid user admin from 198.51.100.180 port 33520 ssh2
+2026-11-20T16:38:09Z web-01 sshd[23895]: Failed password for invalid user test from 198.51.100.77 port 50832 ssh2
+2026-11-20T16:44:20Z web-01 sshd[23896]: Failed password for invalid user test from 198.51.100.77 port 31577 ssh2
+2026-11-20T16:48:54Z web-01 sshd[23897]: Failed password for root from 198.51.100.77 port 58924 ssh2
+2026-11-20T16:52:05Z web-01 sshd[23898]: Failed password for invalid user ubuntu from 198.51.100.180 port 54471 ssh2
+2026-11-20T17:36:04Z web-01 sshd[23903]: Failed password for invalid user ubuntu from 198.51.100.77 port 50671 ssh2
+2026-11-20T17:51:20Z web-01 sshd[23901]: Failed password for invalid user admin from 198.51.100.180 port 61379 ssh2
+2026-11-20T17:57:44Z web-01 sshd[23902]: Failed password for invalid user ubuntu from 198.51.100.77 port 37905 ssh2
+2026-11-20T17:57:56Z web-01 sshd[23900]: Accepted publickey for deploy from 10.10.20.15 port 51117 ssh2: ED25519 SHA256:k3yF1ng3rpr1nt
+2026-11-20T18:02:41Z web-01 sshd[23906]: Failed password for invalid user admin from 192.0.2.31 port 51241 ssh2
+2026-11-20T18:05:50Z web-01 sshd[23907]: Failed password for invalid user admin from 192.0.2.31 port 31672 ssh2
+2026-11-20T18:12:44Z web-01 sshd[23905]: Failed password for invalid user ubuntu from 192.0.2.31 port 49516 ssh2
+2026-11-20T18:14:20Z web-01 sshd[23908]: Failed password for root from 203.0.113.140 port 53957 ssh2
+2026-11-20T18:22:20Z web-01 sshd[23909]: Failed password for root from 203.0.113.140 port 57890 ssh2
+2026-11-20T18:53:09Z web-01 sshd[23904]: Accepted publickey for deploy from 10.10.20.15 port 45600 ssh2: ED25519 SHA256:k3yF1ng3rpr1nt
+2026-11-20T19:02:15Z web-01 sshd[23911]: Failed password for invalid user ubuntu from 198.51.100.77 port 40553 ssh2
+2026-11-20T19:10:56Z web-01 sshd[23915]: Failed password for invalid user test from 198.51.100.180 port 46832 ssh2
+2026-11-20T19:12:00Z web-01 sshd[23910]: Accepted publickey for deploy from 10.10.20.15 port 58168 ssh2: ED25519 SHA256:k3yF1ng3rpr1nt
+2026-11-20T19:25:32Z web-01 sshd[23914]: Failed password for root from 198.51.100.180 port 63234 ssh2
+2026-11-20T19:41:14Z web-01 sshd[23913]: Failed password for invalid user admin from 198.51.100.77 port 64735 ssh2
+2026-11-20T19:46:34Z web-01 sshd[23916]: Failed password for invalid user admin from 198.51.100.180 port 30370 ssh2
+2026-11-20T19:48:51Z web-01 sshd[23912]: Failed password for root from 198.51.100.77 port 52882 ssh2
+2026-11-20T20:03:24Z web-01 sshd[23921]: Failed password for invalid user admin from 192.0.2.31 port 55800 ssh2
+2026-11-20T20:09:21Z web-01 sshd[23920]: Failed password for invalid user ubuntu from 192.0.2.31 port 41893 ssh2
+2026-11-20T20:14:41Z web-01 sshd[23918]: Failed password for invalid user admin from 198.51.100.77 port 34251 ssh2
+2026-11-20T20:24:25Z web-01 sshd[23917]: Accepted publickey for deploy from 10.10.20.15 port 55435 ssh2: ED25519 SHA256:k3yF1ng3rpr1nt
+2026-11-20T20:44:55Z web-01 sshd[23919]: Failed password for root from 198.51.100.77 port 46597 ssh2
+2026-11-20T21:06:44Z web-01 sshd[23928]: Failed password for invalid user admin from 203.0.113.140 port 57527 ssh2
+2026-11-20T21:10:07Z web-01 sshd[23927]: Failed password for invalid user test from 203.0.113.140 port 41633 ssh2
+2026-11-20T21:10:54Z web-01 sshd[23923]: Failed password for invalid user ubuntu from 192.0.2.31 port 53034 ssh2
+2026-11-20T21:22:32Z web-01 sshd[23925]: Failed password for invalid user test from 192.0.2.31 port 49880 ssh2
+2026-11-20T21:24:26Z web-01 sshd[23922]: Accepted publickey for deploy from 10.10.20.15 port 50942 ssh2: ED25519 SHA256:k3yF1ng3rpr1nt
+2026-11-20T21:46:33Z web-01 sshd[23926]: Failed password for invalid user ubuntu from 203.0.113.140 port 58760 ssh2
+2026-11-20T21:51:14Z web-01 sshd[23924]: Failed password for invalid user admin from 192.0.2.31 port 49827 ssh2
+2026-11-20T22:03:48Z web-01 sshd[23933]: Failed password for invalid user ubuntu from 192.0.2.31 port 59015 ssh2
+2026-11-20T22:29:38Z web-01 sshd[23929]: Failed password for root from 198.51.100.77 port 47781 ssh2
+2026-11-20T22:36:01Z web-01 sshd[23932]: Failed password for invalid user admin from 192.0.2.31 port 30600 ssh2
+2026-11-20T22:44:55Z web-01 sshd[23930]: Failed password for root from 198.51.100.77 port 63613 ssh2
+2026-11-20T22:48:10Z web-01 sshd[23931]: Failed password for root from 198.51.100.77 port 55060 ssh2
+2026-11-20T23:06:44Z web-01 sshd[23935]: Failed password for root from 192.0.2.31 port 37384 ssh2
+2026-11-20T23:16:12Z web-01 sshd[23939]: Failed password for invalid user test from 198.51.100.180 port 55906 ssh2
+2026-11-20T23:23:04Z web-01 sshd[23934]: Accepted publickey for deploy from 10.10.20.15 port 40313 ssh2: ED25519 SHA256:k3yF1ng3rpr1nt
+2026-11-20T23:32:39Z web-01 sshd[23938]: Failed password for invalid user ubuntu from 198.51.100.180 port 46439 ssh2
+2026-11-20T23:35:34Z web-01 sshd[23937]: Failed password for invalid user ubuntu from 192.0.2.31 port 34034 ssh2
+2026-11-20T23:41:54Z web-01 sshd[23936]: Failed password for invalid user test from 192.0.2.31 port 54855 ssh2
+2026-11-20T23:48:44Z web-01 sshd[23940]: Failed password for root from 198.51.100.180 port 50543 ssh2

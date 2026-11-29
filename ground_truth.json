@@ -1,0 +1,95 @@
+{
+  "scenario": "Northbridge Logistics intrusion (fictional)",
+  "window_start_utc": "2026-11-20T00:00:00Z",
+  "attacker_ips": {
+    "rdp_brute_force": "203.0.113.66",
+    "ssh_password_spray": "198.51.100.23",
+    "ssh_brute_force": "192.0.2.200"
+  },
+  "compromised_accounts": [
+    "a.patel (RDP brute force)",
+    "it.admin (credential dump / pass-the-hash)"
+  ],
+  "attacker_created_account": "svc_update",
+  "initial_access_host": "JUMP-01",
+  "lateral_movement": {
+    "source": "JUMP-01 (10.10.20.15)",
+    "destinations": [
+      "FILE-01",
+      "SQL-01",
+      "DC-01",
+      "HR-WS-07",
+      "WS-03",
+      "WS-11"
+    ]
+  },
+  "psexec_hosts": [
+    "FILE-01",
+    "SQL-01",
+    "DC-01"
+  ],
+  "privilege_escalation": [
+    "a.patel added to local Administrators on JUMP-01 (4732) after PrintSpoofer",
+    "LSASS dumped via comsvcs.dll MiniDump on JUMP-01 (4688)",
+    "svc_update created (4720) and added to Domain Admins (4728) on DC-01"
+  ],
+  "exfiltration": {
+    "from": "FILE-01",
+    "to": "203.0.113.66",
+    "bytes": 850000000
+  },
+  "benign_lookalikes": [
+    "Scanner IPs with 1-3 SSH failures per hour (below threshold)",
+    "Morning password typos on workstations",
+    "it.admin admin logons from IT-WS-01 to DC-01 and FILE-01",
+    "it.admin running whoami/ipconfig on JUMP-01 at ~09:10",
+    "n.garcia account creation and Marketing-Share group add",
+    "svc_backup nightly privileged logons"
+  ],
+  "timeline_utc": [
+    [
+      "2026-11-20T01:00:00Z",
+      "SSH password spray from 198.51.100.23 against WEB-01 (T1110.003)"
+    ],
+    [
+      "2026-11-20T01:45:00Z",
+      "SSH brute force of root from 192.0.2.200, unsuccessful (T1110.001)"
+    ],
+    [
+      "2026-11-20T02:09:57Z",
+      "RDP brute force from 203.0.113.66 against JUMP-01 (T1110.001)"
+    ],
+    [
+      "2026-11-20T02:26:24Z",
+      "Successful RDP logon as a.patel from 203.0.113.66 (T1078)"
+    ],
+    [
+      "2026-11-20T02:30:00Z",
+      "Discovery: whoami, net group, nltest (T1087, T1018)"
+    ],
+    [
+      "2026-11-20T02:37:12Z",
+      "Local privilege escalation, a.patel added to Administrators (T1068, T1098)"
+    ],
+    [
+      "2026-11-20T02:42:00Z",
+      "LSASS memory dump (T1003.001)"
+    ],
+    [
+      "2026-11-20T03:01:12Z",
+      "SMB sweep of 10.10.10.0/24 from JUMP-01 (T1046)"
+    ],
+    [
+      "2026-11-20T03:04:48Z",
+      "Lateral movement as it.admin: PsExec + WinRM to 6 hosts (T1021.002, T1569.002, T1021.006)"
+    ],
+    [
+      "2026-11-20T03:49:48Z",
+      "svc_update created and added to Domain Admins (T1136.002, T1098)"
+    ],
+    [
+      "2026-11-20T04:12:00Z",
+      "850 MB sent from FILE-01 to 203.0.113.66 (T1048)"
+    ]
+  ]
+}

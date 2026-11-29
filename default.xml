@@ -1,0 +1,10 @@
+<nav search_view="search" color="#10223a">
+  <view name="threat_detection" default="true" />
+  <view name="search" />
+  <collection label="Detections">
+    <saved source="unclassified" match="BF-" />
+    <saved source="unclassified" match="LM-" />
+    <saved source="unclassified" match="PE-" />
+    <saved source="unclassified" match="EX-" />
+  </collection>
+</nav>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIEM Detection Simulation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clinical case-work; you are the analyst on shift
+   IDEA: a live case file that fills in as you make calls
+   PICTURE: the decision console itself, with the risk meter and evidence locker beside it
+   COLOUR and TYPE: one subject field colour, white, ink, orange for danger; Outfit titles, Inter body, mono for logs
+   LAYOUT: colour band with case header + phase rail; console left, evidence right; stacks under 900px */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1726);--panel:light-dark(#f4f8fb,#122238);--ink:light-dark(#10223a,#e8f0f8);
+--mute:light-dark(#4a5d75,#9fb3c8);--line:light-dark(#d5e1ec,#22385a);--acc:light-dark(#93c94a,#3f6a1c);
+--accInk:light-dark(#0b1d33,#f2f8ff);--hot:#ff7a1a;--good:light-dark(#11804a,#4fd18b);--bad:light-dark(#c2261b,#ff6b5e);
+--log:light-dark(#0f1d30,#07111d);--logInk:#d6e6f5}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}
+.top{background:var(--acc);color:var(--accInk)}
+.wrap{max-width:1240px;margin:0 auto}
+.hdr{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between}
+h1{font-size:clamp(30px,4.4vw,48px)}
+.case{font-size:15px;opacity:.85;margin-top:6px}
+.meters{display:flex;flex-wrap:wrap;gap:12px}
+.m{background:rgba(255,255,255,.24);border-radius:12px;padding:10px 14px;min-width:120px}
+.m b{display:block;font:600 26px/1.1 Outfit,sans-serif;white-space:nowrap}
+.m span{font-size:13px}
+.threat{height:8px;background:rgba(0,0,0,.18);border-radius:8px;margin-top:6px;overflow:hidden}
+.threat i{display:block;height:100%;background:var(--hot);transition:width .6s}
+.rail{display:flex;gap:6px;margin-top:22px;overflow-x:auto;padding-bottom:4px}
+.rail div{flex:1 0 110px;font-size:13px;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.2);white-space:nowrap}
+.rail .on{background:var(--accInk);color:var(--acc);font-weight:600}
+.rail .done{background:rgba(255,255,255,.42)}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;max-width:1240px;margin:0 auto}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.6vw,30px)}
+.phase{font-size:14px;color:var(--mute);margin-bottom:6px}
+h2{font-size:clamp(24px,2.8vw,32px);margin-bottom:12px}
+.brief p{margin:0 0 12px}
+pre.log{background:var(--log);color:var(--logInk);font:13px/1.6 'JetBrains Mono',monospace;padding:14px;border-radius:10px;overflow-x:auto;margin:0 0 14px;white-space:pre}
+.res{overflow-x:auto;margin-top:14px}
+.res table{min-width:420px}
+.res caption{text-align:left;font-size:13px;color:var(--mute);padding-bottom:4px}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:44px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.opt .k{flex:none;width:26px;height:26px;border-radius:7px;border:1.5px solid var(--line);display:grid;place-items:center;font:600 13px Outfit,sans-serif}
+.opt.sel{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--bg))}
+.opt.sel .k{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+.opt.mono span:last-child{font:13px/1.5 'JetBrains Mono',monospace;overflow-wrap:anywhere}
+.opt.right{border-color:var(--good)}.opt.wrong{border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{margin-top:16px;border-radius:12px;padding:14px 16px;border:1.5px solid var(--line);background:var(--bg)}
+.fb h3{font-size:19px;margin-bottom:6px}
+.fb.g h3{color:var(--good)}.fb.b h3{color:var(--bad)}.fb.p h3{color:var(--hot)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.btn{font:600 16px Inter,sans-serif;border:0;border-radius:10px;padding:12px 20px;min-height:44px;cursor:pointer;background:var(--ink);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+.hint{font-size:14px;color:var(--mute)}
+.side h3{font-size:20px;margin-bottom:10px}
+.ev{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ev li{font-size:14px;padding:8px 10px;border-left:3px solid var(--acc);background:var(--bg);border-radius:0 8px 8px 0;overflow-wrap:anywhere}
+.ev li.r{border-left-color:var(--hot)}
+.ev time{display:block;font:12px 'JetBrains Mono',monospace;color:var(--mute)}
+.empty{color:var(--mute);font-size:14px}
+.alarm{background:var(--hot);color:#1a0d00;border-radius:12px;padding:14px 16px;margin-bottom:16px;font-weight:500}
+.alarm b{font-family:Outfit,sans-serif;font-size:18px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:12px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+.res td,.res th{font:13px/1.45 'JetBrains Mono',monospace}
+.big{font:700 clamp(56px,9vw,96px)/1 Outfit,sans-serif}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tags span{font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.foot{font-size:13px;color:var(--mute);text-align:center;padding:24px 16px}
+@media(prefers-reduced-motion:reduce){.threat i{transition:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <div class="hdr">
+      <div>
+        <h1>SIEM threat detection simulation</h1>
+        <div class="case">Case SIEM-2026-1120 · Northbridge Logistics (fictional) · You are the overnight SOC analyst in Splunk</div>
+      </div>
+      <div class="meters">
+        <div class="m"><span>Score</span><b id="score">0</b></div>
+        <div class="m"><span>Sim clock</span><b id="clock">--:--</b></div>
+        <div class="m" style="min-width:170px"><span>Attacker progress <em id="tpct">10%</em></span><div class="threat"><i id="tbar" style="width:10%"></i></div></div>
+      </div>
+    </div>
+    <div class="rail" id="rail"></div>
+  </div>
+</header>
+
+<main class="band">
+  <div class="grid">
+    <section class="card" id="stage" aria-live="polite"></section>
+    <aside class="card side">
+      <h3>Findings</h3>
+      <ul class="ev" id="ev"></ul>
+    </aside>
+  </div>
+</main>
+<p class="foot">Scenario, hosts, users and IPs are fictional and match the SIEM Threat Detection Lab dataset. Searches are Splunk SPL; techniques mapped to MITRE ATT&CK.</p>
+
+<script>
+{
+/* result-table helper for scenarios: R(caption, [headers], [[cells]]) */
+const _e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R=(cap,h,rows)=>`<div class="res"><table><caption>${_e(cap)}</caption><thead><tr>${h.map(x=>`<th>${_e(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${_e(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const L=t=>`<pre class="log">${_e(t)}</pre>`;
+const SIM={
+clockStart:2*60+31, rate:6,
+phases:['Preparation','Detection','Analysis','Containment','Detection engineering','Post-incident'],
+lockerEmpty:'Search results and confirmed findings appear here.',
+reportTitle:'SOC CASE SIEM-2026-1120 - After-action report',
+boom:{title:'Data left the network.',text:'While the investigation stalled, 850 MB of Finance share data was archived on FILE-01 and sent to 203.0.113.66. Keep going: containment still matters.',ev:'EX-01: FILE-01 -> 203.0.113.66:443, 850 MB outbound'},
+verdicts:{
+ boom:'The attacker reached the file server and exfiltrated data before you scoped the lateral movement. Fast pivoting from the first confirmed compromise to "where did they go next" is what stops this.',
+ good:'You confirmed the brute force, followed the compromised account through privilege escalation and lateral movement, contained it before exfiltration, and left behind detections and a dashboard that will catch it next time.',
+ ok:'You found the intrusion, but some searches cost time or missed context, and the detections you left behind need tuning.'},
+tags:{label:'Techniques you detected (MITRE ATT&CK)',items:['T1110.001 Brute force','T1110.003 Password spraying','T1078 Valid accounts','T1033 / T1069 Discovery','T1068 Privilege escalation','T1003.001 LSASS dumping','T1550.002 Pass the hash','T1021.002 SMB / PsExec','T1136.002 Domain account','T1048 Exfiltration']},
+steps:[
+{ph:0,title:'New Splunk, new shift',
+ brief:`<p>You're the overnight SOC analyst. Northbridge's logs land in <b>index=siem_lab</b>: Windows Security events, Linux sshd logs and firewall connections. Before working any alert, what's your first search?</p>`,
+ type:'choice',mono:1,reveal:R('index=siem_lab | stats count by sourcetype',['sourcetype','count'],[['siem:wineventlog','2,236'],['siem:network','4,794'],['siem:linux:secure','257']]),
+ opts:[
+  {t:'index=siem_lab | stats count by sourcetype',p:10,th:0,min:2,f:'Right: know which data you have, and roughly how much, before trusting any search result. An empty sourcetype explains a "clean" search better than a quiet night does.'},
+  {t:'index=* | table *',p:0,th:4,min:10,f:'Searching every index and every field is slow and tells you nothing about your data sources.'},
+  {t:'Start building the dashboard',p:2,th:4,min:15,f:'Dashboards come after you understand the data and the threat.'},
+  {t:'Skip it and go straight to the alert',p:4,th:2,min:0,f:'Fast, but you\'ll misread an empty result as "no activity" if a source is missing.'}]},
+
+{ph:1,title:'Alert: excessive failed logons on JUMP-01',
+ brief:`<p>BF-01 fired at 02:20. Which search best validates it?</p>`,
+ type:'choice',mono:1,
+ reveal:R('Failed logons per 10 minutes, at or above 20',['_time','IpAddress','failures','accounts tried'],[['02:10','203.0.113.66','120','administrator, a.patel, admin, guest'],['02:20','203.0.113.66','70','administrator, a.patel, admin, guest']]),
+ ev:[{t:'02:10',d:'BF-01: 190 failed RDP logons on JUMP-01 from 203.0.113.66'}],opts:[
+  {t:'EventCode=4625 | bin _time span=10m | stats count AS failures dc(TargetUserName) values(TargetUserName) by _time IpAddress | where failures>=20',p:10,th:3,min:5,f:'Good. Time-bucketed counts by source separate a burst attack from scattered typos, and the account list shows what was targeted.'},
+  {t:'EventCode=4625 | stats count',p:2,th:6,min:2,f:'A single number. It doesn\'t say who, when or against what.'},
+  {t:'EventCode=4625 | table _time TargetUserName',p:3,th:6,min:5,f:'Raw rows with no source IP and no aggregation. You\'ll scroll through 190 lines and still not see the pattern.'},
+  {t:'EventCode=4624 | stats count by TargetUserName',p:0,th:8,min:5,f:'That\'s successful logons, so it doesn\'t validate a failed-logon alert.'}]},
+
+{ph:2,title:'The question that matters',
+ brief:`<p>You've confirmed a brute force from <b>203.0.113.66</b>. What do you need to know next?</p>`,
+ type:'choice',mono:1,
+ reveal:R('External sources with failures and a success',['IpAddress','ComputerName','failures','successes','compromised_accounts'],[['203.0.113.66','JUMP-01','190','1','a.patel']]),
+ ev:[{t:'02:26',d:'BF-02: 203.0.113.66 logged on as a.patel (RDP, type 10) after 190 failures',r:1}],opts:[
+  {t:'Did it succeed? (EventCode=4624 OR EventCode=4625) | where NOT internal | stats count(eval(EventCode=4625)) AS failures count(eval(EventCode=4624)) AS successes by IpAddress',p:10,th:3,min:6,f:'Exactly. A brute force that fails is noise; one that succeeds is a compromise. The answer: a.patel, via RDP, at 02:26.'},
+  {t:'Look up the IP\'s geolocation',p:3,th:8,min:10,f:'Useful context later, but it doesn\'t tell you whether anyone got in.'},
+  {t:'Block the IP and close the alert',p:2,th:10,min:5,f:'Blocking is good, but closing without checking for success misses that a.patel is already compromised.'},
+  {t:'Count failures per account',p:2,th:8,min:5,f:'Tells you who was targeted, not who was compromised.'}]},
+
+{ph:2,title:'Meanwhile, on WEB-01',
+ brief:`<p>Your SSH search returns these sources. Select the ones that are <b>real attacks</b> (the rest is background internet scanning).</p>
+${R('sourcetype=siem:linux:secure ssh_action=Failed | stats count dc(user) by src_ip',['src_ip','attempts','distinct_users'],[['198.51.100.23','60','15'],['192.0.2.200','75','1'],['198.51.100.77','3','2'],['203.0.113.140','2','2'],['192.0.2.31','3','1']])}`,
+ type:'multi',min:6,why:'198.51.100.23 is password spraying (many users, few tries each). 192.0.2.200 is brute force (one user, many tries). The others are at background-scanner levels. Neither attacker got in: the only Accepted logins are the deploy key.',
+ ev:[{t:'01:00',d:'BF-03: SSH password spray from 198.51.100.23 (15 users)'},{t:'01:45',d:'BF-04: SSH brute force on root from 192.0.2.200 (no success)'}],opts:[
+  {t:'198.51.100.23 (60 attempts, 15 users)',c:1},{t:'192.0.2.200 (75 attempts, 1 user)',c:1},
+  {t:'198.51.100.77 (3 attempts, 2 users)',c:0},{t:'203.0.113.140 (2 attempts, 2 users)',c:0},{t:'192.0.2.31 (3 attempts, 1 user)',c:0}]},
+
+{ph:2,title:'What did a.patel do on JUMP-01?',
+ brief:`<p>You pull process creation for the compromised account:</p>
+${R('EventCode=4688 SubjectUserName=a.patel ComputerName=JUMP-01',['_time','CommandLine'],[['02:30','whoami /all'],['02:30','net group "Domain Admins" /domain'],['02:31','net localgroup administrators'],['02:32','nltest /dclist:northbridge.local'],['02:37','PrintSpoofer64.exe -i -c cmd'],['02:42','rundll32.exe comsvcs.dll, MiniDump 664 C:\\Windows\\Temp\\lsass.dmp full']])}
+<p>Select the commands that are <b>privilege escalation or credential theft</b> (not just discovery).</p>`,
+ type:'multi',min:8,why:'whoami, net group, net localgroup and nltest are discovery. PrintSpoofer abuses SeImpersonate to get SYSTEM, and comsvcs.dll MiniDump of PID 664 (lsass) dumps credentials.',
+ ev:[{t:'02:37',d:'PE: PrintSpoofer -> a.patel added to local Administrators (4732)',r:1},{t:'02:42',d:'PE-05: LSASS dumped via comsvcs.dll MiniDump',r:1}],opts:[
+  {t:'whoami /all',c:0},{t:'net group "Domain Admins" /domain',c:0},{t:'nltest /dclist',c:0},
+  {t:'PrintSpoofer64.exe -i -c cmd',c:1},{t:'rundll32.exe comsvcs.dll, MiniDump 664 ... lsass.dmp',c:1}]},
+
+{ph:2,title:'Where did they go next?',
+ brief:`<p>An LSASS dump means any credential cached on JUMP-01 may be stolen. Which search finds lateral movement?</p>`,
+ type:'choice',mono:1,
+ reveal:R('Accounts with network logons to 3+ hosts from one source',['TargetUserName','IpAddress','host_count','destinations','auth'],[['it.admin','10.10.20.15','6','DC-01 FILE-01 HR-WS-07 SQL-01 WS-03 WS-11','NTLM']]),
+ ev:[{t:'03:05',d:'LM-01: it.admin from JUMP-01 (10.10.20.15) -> 6 hosts over NTLM',r:1}],opts:[
+  {t:'EventCode=4624 LogonType=3 | stats dc(ComputerName) AS host_count values(ComputerName) values(AuthenticationPackageName) by TargetUserName IpAddress | where host_count>=3',p:10,th:3,min:8,f:'That\'s the one. Grouping by account and source shows one stolen identity fanning out from one machine.'},
+  {t:'EventCode=4624 | stats count by TargetUserName',p:2,th:10,min:5,f:'Logon volume by user hides where the logons came from and how many hosts were touched.'},
+  {t:'EventCode=4624 TargetUserName=a.patel',p:3,th:10,min:5,f:'The attacker switched accounts after the dump. Following only a.patel misses it.'},
+  {t:'sourcetype=siem:network | top dest_port',p:1,th:12,min:5,f:'Too coarse: SMB to the file server is normal all day.'}]},
+
+{ph:2,title:'Why is this it.admin logon suspicious?',
+ brief:`<p>it.admin is a real administrator, and admins log on to servers. Select the reasons <b>this</b> activity is malicious.</p>`,
+ type:'multi',min:6,why:'Being privileged, or using logon type 3, is normal for an admin. The combination of a new source, NTLM instead of Kerberos, off-hours timing and the fan-out speed is what points to pass-the-hash.',opts:[
+  {t:'Source is JUMP-01, where a.patel just dumped LSASS; it.admin normally works from IT-WS-01',c:1},
+  {t:'NTLM authentication, when it.admin\'s normal logons use Kerberos',c:1},
+  {t:'Six hosts in about 30 minutes at 03:05, outside working hours',c:1},
+  {t:'PSEXESVC services installed on three of the hosts right after the logons',c:1},
+  {t:'it.admin is a privileged account',c:0},
+  {t:'Logon type 3 is always malicious',c:0}]},
+
+{ph:2,title:'Privilege escalation results',
+ brief:`<p>Your privileged-group search (EventCode 4728/4732/4756) and the new-account search (4720) return:</p>
+${R('Account and group changes',['_time','host','by','change'],[['02:37','JUMP-01','a.patel','a.patel -> Administrators (local)'],['03:50','DC-01','it.admin','created svc_update'],['03:50','DC-01','it.admin','svc_update -> Domain Admins'],['10:15','DC-01','it.admin','created n.garcia'],['10:18','DC-01','it.admin','n.garcia -> Marketing-Share']])}
+<p>Which result is the most urgent to escalate?</p>`,
+ type:'choice',ev:[{t:'03:50',d:'PE-01: svc_update created and added to Domain Admins from JUMP-01 session',r:1}],opts:[
+  {t:'svc_update -> Domain Admins: an attacker-created domain admin is full persistence over the whole domain',p:10,th:2,min:4,f:'Right. A new Domain Admin, created at 03:50 by a stolen account, outranks everything else on this list.'},
+  {t:'a.patel -> Administrators: local admin on JUMP-01',p:5,th:6,min:4,f:'Real and malicious, but it\'s local to one host. The domain admin is the bigger problem.'},
+  {t:'n.garcia -> Marketing-Share',p:-3,th:8,min:4,f:'That\'s a legitimate new starter added to a non-privileged group during business hours.'},
+  {t:'None: they were all done by it.admin, who is an admin',p:-5,th:12,min:2,f:'it.admin\'s credentials are stolen. Who the event says did it isn\'t who actually did it.'}]},
+
+{ph:3,title:'Hand off to incident response',
+ brief:`<p>You page the IR lead. What containment do you recommend?</p>`,
+ type:'choice',contain:1,ev:[{t:'04:02',d:'Containment: JUMP-01 isolated, accounts disabled, 203.0.113.66 blocked'}],opts:[
+  {t:'Isolate JUMP-01; disable a.patel and svc_update; reset it.admin\'s password and revoke its sessions; block 203.0.113.66 at the firewall; remove internet RDP exposure',p:10,th:-60,min:10,f:'Complete. You cut off the entry point, every compromised identity, the persistence and the attacker IP in one move.'},
+  {t:'Block 203.0.113.66 only',p:2,th:-15,min:3,f:'The attacker already holds it.admin and a Domain Admin account. Blocking one IP doesn\'t remove that access.'},
+  {t:'Disable a.patel only',p:2,th:-10,min:3,f:'a.patel was only the way in. The attacker moved on to it.admin and svc_update.'},
+  {t:'Keep watching to learn more about the attacker',p:-3,th:20,min:30,f:'With a new Domain Admin and data staged on FILE-01, watching costs too much.'}]},
+
+{ph:4,title:'Build the detection dashboard',
+ brief:`<p>Leadership wants a dashboard so this gets spotted at a glance next time. Select the panels that belong on it.</p>`,
+ type:'multi',why:'A pie of event volume and a raw Kerberos ticket list are busy but don\'t answer "are we under attack?".',opts:[
+  {t:'Failed logons over time, split by source (brute-force spikes stand out)',c:1},
+  {t:'Brute force followed by success (BF-02) table, with drilldown to the account timeline',c:1},
+  {t:'Account + source logging on to many hosts (LM-01) with a tunable threshold',c:1},
+  {t:'Privileged group changes and unexpected 4672 special privileges',c:1},
+  {t:'A pie chart of total events per sourcetype as the headline KPI',c:0},
+  {t:'A raw list of every Kerberos 4769 ticket request',c:0}]},
+
+{ph:4,title:'Tune before you schedule',
+ brief:`<p>Back-testing your alerts over a month shows BF-01 (≥20 failures in 10 minutes) also fires twice a week on a misconfigured internal service with an expired password. What do you do?</p>`,
+ type:'choice',opts:[
+  {t:'Keep BF-01, exclude that service account via a documented allowlist lookup with an owner and review date, open a ticket to fix the password, and make BF-02 (failure then success) the high-severity alert',p:10,th:0,min:10,f:'Good detection engineering: precise suppression with an audit trail, the root cause fixed, and severity matched to confidence.'},
+  {t:'Raise the threshold to 500',p:2,th:0,min:2,f:'That would have missed the real 190-attempt attack.'},
+  {t:'Disable BF-01',p:-3,th:0,min:1,f:'BF-01 was the first alert in this incident. Disabling it throws away your earliest warning.'},
+  {t:'Leave it as is; analysts can ignore the noise',p:1,th:0,min:0,f:'Alert fatigue is how real alerts get ignored.'}]},
+
+{ph:5,title:'Write the timeline',
+ brief:`<p>Last step: put the attack stages in the report. Select every stage your searches actually <b>confirmed</b>.</p>`,
+ type:'multi',why:'The SSH attacks never succeeded, so "SSH compromise of WEB-01" is not confirmed. Ransomware was never observed in these logs.',opts:[
+  {t:'RDP brute force -> valid account (a.patel)',c:1},{t:'Discovery and local privilege escalation on JUMP-01',c:1},
+  {t:'LSASS credential dumping',c:1},{t:'Lateral movement as it.admin via SMB/PsExec and WinRM',c:1},
+  {t:'Persistence via a new Domain Admin (svc_update)',c:1},{t:'SSH compromise of WEB-01',c:0},{t:'Ransomware encryption on FILE-01',c:0}]}
+]};
+
+
+/* ---------------- engine (shared by all lab simulations) ---------------- */
+const S=SIM.steps, PHASES=SIM.phases;
+let st; const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const EMPTY=`<li class="empty" style="border:0;background:none">${esc(SIM.lockerEmpty)}</li>`;
+function reset(){st={i:0,score:0,max:0,threat:10,mins:SIM.clockStart,contained:false,boom:false,alarmShown:false,hist:[],ev:[],answered:false,sel:new Set()};render();}
+function clock(){const h=Math.floor(st.mins/60)%24,m=st.mins%60;return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');}
+function hud(){
+  $('score').textContent=st.score; $('clock').textContent=clock();
+  const t=Math.max(0,Math.min(100,st.threat)); $('tbar').style.width=t+'%'; $('tpct').textContent=Math.round(t)+'%';
+  const ph=st.i<S.length?S[st.i].ph:PHASES.length;
+  $('rail').innerHTML=PHASES.map((p,k)=>`<div class="${k<ph?'done':k===ph?'on':''}">${esc(p)}</div>`).join('');
+  $('ev').innerHTML=st.ev.length?st.ev.map(e=>`<li class="${e.r?'r':''}"><time>${esc(e.t)}</time>${esc(e.d)}</li>`).join(''):EMPTY;
+}
+function render(){
+  hud();
+  if(st.i>=S.length) return report();
+  const s=S[st.i], keys='ABCDEFGHIJ';
+  let alarm='';
+  if(st.boom&&!st.alarmShown){alarm=`<div class="alarm"><b>${esc(SIM.boom.title)}</b> ${esc(SIM.boom.text)}</div>`;st.alarmShown=true;}
+  $('stage').innerHTML=`${alarm}<div class="phase">Step ${st.i+1} of ${S.length} · ${esc(PHASES[s.ph])}</div><h2>${esc(s.title)}</h2><div class="brief">${s.brief}</div>
+  ${s.type==='multi'?'<p class="hint">Select all that apply, then submit.</p>':''}
+  <div class="opts">${shuffle([...s.opts.keys()]).map((k,pos)=>`<button class="opt${s.mono?' mono':''}" data-k="${k}"><span class="k">${keys[pos]}</span><span>${esc(s.opts[k].t)}</span></button>`).join('')}</div>
+  <div id="fbx"></div>
+  <div class="row">${s.type==='multi'?'<button class="btn" id="sub">Submit selection</button>':''}<button class="btn" id="nx" hidden>Next step</button></div>`;
+  st.answered=false; st.sel=new Set();
+  document.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>pick(+b.dataset.k)));
+  if($('sub')) $('sub').addEventListener('click',submitMulti);
+  $('nx').addEventListener('click',()=>{st.i++;render();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
+}
+function advanceThreat(d){
+  st.threat+=d+(st.contained?0:SIM.rate);
+  if(st.threat>=100&&!st.boom){st.boom=true;st.score-=15;st.ev.push({t:clock(),d:SIM.boom.ev,r:1});}
+  st.threat=Math.max(0,Math.min(100,st.threat));
+}
+function addEv(s){(s.ev||[]).forEach(e=>{if(!st.ev.some(x=>x.d===e.d))st.ev.push(e);});}
+function pick(k){
+  const s=S[st.i]; if(st.answered) return;
+  if(s.type==='multi'){const b=document.querySelector(`.opt[data-k="${k}"]`);st.sel.has(k)?st.sel.delete(k):st.sel.add(k);b.classList.toggle('sel');return;}
+  st.answered=true; const o=s.opts[k], best=Math.max(...s.opts.map(x=>x.p));
+  st.score+=o.p; st.max+=best; st.mins+=o.min;
+  if(s.contain&&o.p>0) st.contained=true;
+  advanceThreat(o.th); addEv(s);
+  st.hist.push({step:s.title,choice:o.t,pts:o.p,best});
+  document.querySelectorAll('.opt').forEach(b=>{const j=+b.dataset.k;b.disabled=true;if(s.opts[j].p===best)b.classList.add('right');if(j===k&&o.p!==best)b.classList.add('wrong');});
+  const cls=o.p===best?'g':o.p>0?'p':'b', h=o.p===best?'Best call':o.p>0?'Partly right':'Costly decision';
+  feedback(cls,h,`${esc(o.f)} <span class="hint">(${o.p>=0?'+':''}${o.p} pts, +${o.min} min)</span>`,s);
+}
+function submitMulti(){
+  const s=S[st.i]; if(st.answered) return; st.answered=true;
+  let hit=0,miss=0,fp=0; const tot=s.opts.filter(o=>o.c).length;
+  s.opts.forEach((o,k)=>{const on=st.sel.has(k);if(o.c&&on)hit++;else if(o.c)miss++;else if(on)fp++;});
+  const pts=Math.max(0,Math.round(10*(hit-fp)/tot));
+  st.score+=pts; st.max+=10; st.mins+=s.min||10; advanceThreat(miss*3+fp*2); addEv(s);
+  st.hist.push({step:s.title,choice:`${hit}/${tot} correct, ${fp} wrong`,pts,best:10});
+  document.querySelectorAll('.opt').forEach(b=>{const j=+b.dataset.k;b.disabled=true;if(s.opts[j].c)b.classList.add('right');else if(st.sel.has(j))b.classList.add('wrong');});
+  $('sub').disabled=true;
+  const cls=pts===10?'g':pts>=5?'p':'b';
+  feedback(cls,pts===10?'Spot on':pts>=5?'Mostly there':'Needs work',`You found ${hit} of ${tot}${fp?`, with ${fp} wrong pick${fp>1?'s':''}`:''}. Correct answers are outlined in green. ${s.why?esc(s.why):''} <span class="hint">(+${pts} pts)</span>`,s);
+}
+function feedback(cls,h,body,s){
+  $('fbx').innerHTML=`<div class="fb ${cls}"><h3>${h}</h3><div>${body}</div></div>${s.reveal||''}`;
+  const nx=$('nx'); nx.hidden=false; nx.textContent=st.i===S.length-1?'See after-action report':'Next step'; nx.focus();
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function grade(p){return p>=90?'A':p>=80?'B':p>=70?'C':p>=60?'D':'F';}
+function report(){
+  const pct=Math.max(0,Math.round(100*st.score/st.max)), g=grade(pct);
+  const verdict=st.boom?SIM.verdicts.boom:pct>=80?SIM.verdicts.good:SIM.verdicts.ok;
+  $('stage').innerHTML=`<div class="phase">After-action report · closed ${clock()}</div>
+  <div class="row" style="margin-top:0;gap:24px"><div class="big">${g}</div><div><h2 style="margin:0">${st.score} of ${st.max} points (${pct}%)</h2><p style="margin:6px 0 0">${esc(verdict)}</p></div></div>
+  <h3 style="margin-top:22px">Your decisions</h3>
+  <table class="stack"><thead><tr><th>Step</th><th>Your call</th><th class="n">Points</th></tr></thead><tbody>
+  ${st.hist.map(h=>`<tr><td>${esc(h.step)}</td><td>${esc(h.choice)}</td><td class="n">${h.pts} / ${h.best}</td></tr>`).join('')}</tbody></table>
+  <h3 style="margin-top:22px">${esc(SIM.tags.label)}</h3>
+  <div class="tags">${SIM.tags.items.map(a=>`<span>${esc(a)}</span>`).join('')}</div>
+  <div class="row"><button class="btn" id="cp">Copy report</button><button class="btn ghost" id="again">Run it again</button><span class="hint" id="cpm"></span></div>`;
+  $('again').addEventListener('click',reset);
+  $('cp').addEventListener('click',async()=>{
+    const txt=`${SIM.reportTitle}\nGrade ${g} - ${st.score}/${st.max} (${pct}%)\nClosed: ${clock()}\n${verdict}\n\nDecisions:\n`+st.hist.map((h,i)=>`${i+1}. ${h.step}: ${h.choice} [${h.pts}/${h.best}]`).join('\n')+`\n\nTimeline:\n`+st.ev.map(e=>`${e.t} ${e.d}`).join('\n')+`\n\n${SIM.tags.label}: ${SIM.tags.items.join('; ')}`;
+    try{await navigator.clipboard.writeText(txt);$('cpm').textContent='Copied to clipboard.';}catch(e){$('cpm').textContent='Copy was blocked by the browser.';}
+  });
+}
+reset();
+}
+</script>
+</body>
+</html>

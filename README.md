@@ -4,6 +4,10 @@ A hands-on Splunk lab: ingest 24 hours of simulated Windows, Linux and firewall 
 
 **Detects:** brute force (RDP and SSH, including password spraying) · privilege escalation · lateral movement · credential dumping · data exfiltration (bonus)
 
+## Interactive simulation
+
+Prefer to practise in the browser first? Open [`SIEM Detection Simulation.html`](SIEM%20Detection%20Simulation.html) locally, or play it online: **[SIEM Detection Simulation](https://tabiuq.github.io/SIEM-Threat-Detection-Exercise/SIEM%20Detection%20Simulation.html)** (GitHub Pages).
+
 ## What's inside
 
 ```

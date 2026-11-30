@@ -1,0 +1,44 @@
+name: Deploy simulation to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stage the simulation as the site's index page
+        run: |
+          # Prefer a root index.html; otherwise use the first "*Simulation*.html" in the repo.
+          if [ -f index.html ]; then
+            sim=index.html
+          else
+            sim=$(git ls-files '*.html' | grep -i 'simulation' | head -n 1)
+          fi
+          if [ -z "$sim" ]; then
+            echo "::error::No simulation HTML found in the repository"; exit 1
+          fi
+          echo "Publishing: $sim as the site index"
+          # Publish every tracked file so README links to /<file> keep working,
+          # plus the simulation as index.html so the site root opens it.
+          mkdir -p _site
+          git ls-files -z | grep -zv '^\.github/' | xargs -0 cp --parents -t _site
+          [ -f _site/index.html ] || cp "$sim" _site/index.html
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
